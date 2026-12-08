@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace KidsPrograms.Application.DTOs.Programs;
 
-public class CreateProgramDto
+public class CreateProgramDto : IValidatableObject
 {
     [Required]
     [StringLength(150)]
@@ -24,5 +24,17 @@ public class CreateProgramDto
     [Range(typeof(decimal), "0", "999999")]
     public decimal Price { get; set; }
 
+    
     public bool IsActive { get; set; } = true;
+
+    public IEnumerable<ValidationResult> Validate(
+        ValidationContext validationContext)
+    {
+        if (MaximumAge < MinimumAge)
+        {
+            yield return new ValidationResult(
+                "Maximum age must be greater than or equal to minimum age.",
+                new[] { nameof(MaximumAge), nameof(MinimumAge) });
+        }
+    }
 }
