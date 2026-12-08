@@ -7,7 +7,6 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
-builder.Services.AddControllers();
 
 // Swagger / OpenAPI документация на API-то
 builder.Services.AddEndpointsApiExplorer();
