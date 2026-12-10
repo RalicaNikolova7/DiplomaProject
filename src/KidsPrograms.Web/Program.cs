@@ -1,6 +1,8 @@
-using KidsPrograms.Data.Seed;
+using KidsPrograms.Application.Interfaces;
 using KidsPrograms.Data.Context;
 using KidsPrograms.Data.Identity;
+using KidsPrograms.Data.Seed;
+using KidsPrograms.Infrastructure.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -21,6 +23,9 @@ var connectionString = builder.Configuration
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
 
+// Нашите услуги
+builder.Services.AddScoped<IProgramService, ProgramService>();
+
 // ASP.NET Core Identity
 builder.Services
     .AddIdentity<ApplicationUser, IdentityRole<int>>(options =>
@@ -35,8 +40,10 @@ builder.Services
     })
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddDefaultTokenProviders();
-    builder.Services.AddAuthorization();
-    builder.Services.ConfigureApplicationCookie(options =>
+
+builder.Services.AddAuthorization();
+
+builder.Services.ConfigureApplicationCookie(options =>
 {
     options.Cookie.HttpOnly = true;
     options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
@@ -60,6 +67,7 @@ if (!app.Environment.IsDevelopment())
     app.UseExceptionHandler("/error");
     app.UseHsts();
 }
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
