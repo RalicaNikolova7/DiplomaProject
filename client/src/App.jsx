@@ -1,60 +1,69 @@
 import { useEffect, useState } from 'react'
+import AuthPage from './pages/AuthPage.jsx'
+import ProgramsPage from './pages/ProgramsPage.jsx'
 
 function App() {
-  const [programs, setPrograms] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
+  const [user, setUser] = useState(null)
+  const [page, setPage] = useState('programs')
 
-  // Зарежда програмите от сървъра при отваряне на страницата
+  // При отваряне на сайта пита сървъра кой е текущият потребител
   useEffect(() => {
-    async function loadPrograms() {
-      try {
-        const response = await fetch('/api/programs')
+    async function loadUser() {
+      const response = await fetch('/api/auth/me')
 
-        if (!response.ok) {
-          throw new Error('Server error')
-        }
-
-        const data = await response.json()
-        setPrograms(data.filter((program) => program.isActive))
-      } catch {
-        setError('Програмите не могат да се заредят. Провери дали сървърът работи.')
-      } finally {
-        setLoading(false)
+      if (response.ok) {
+        setUser(await response.json())
       }
     }
 
-    loadPrograms()
+    loadUser()
   }, [])
+
+  function handleLogin(newUser) {
+    setUser(newUser)
+    setPage('programs')
+  }
+
+  async function handleLogout() {
+    const response = await fetch('/api/auth/logout', { method: 'POST' })
+
+    // 401 значи, че входът вече е изтекъл
+    if (response.ok || response.status === 401) {
+      setUser(null)
+      setPage('programs')
+    }
+  }
 
   return (
     <>
       <header className="header">
         <h1>Детски лагери и школи</h1>
+
+        <nav>
+          <button type="button" onClick={() => setPage('programs')}>
+            Програми
+          </button>
+
+          {user ? (
+            <>
+              <span>
+                {user.firstName} {user.lastName}
+              </span>
+              <button type="button" onClick={handleLogout}>
+                Изход
+              </button>
+            </>
+          ) : (
+            <button type="button" onClick={() => setPage('auth')}>
+              Вход
+            </button>
+          )}
+        </nav>
       </header>
 
       <main className="content">
-        <h2>Програми</h2>
-
-        {loading && <p>Зареждане...</p>}
-        {error && <p className="error">{error}</p>}
-        {!loading && !error && programs.length === 0 && (
-          <p>Все още няма програми.</p>
-        )}
-
-        <div className="cards">
-          {programs.map((program) => (
-            <article className="card" key={program.id}>
-              <span className="category">{program.category}</span>
-              <h3>{program.name}</h3>
-              <p>{program.description}</p>
-              <p>
-                Възраст: {program.minimumAge}–{program.maximumAge} години
-              </p>
-              <p className="price">{program.price.toFixed(2)} €</p>
-            </article>
-          ))}
-        </div>
+        {page === 'programs' && <ProgramsPage />}
+        {page === 'auth' && <AuthPage onLogin={handleLogin} />}
       </main>
     </>
   )
