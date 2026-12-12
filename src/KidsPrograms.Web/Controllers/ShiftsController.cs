@@ -1,5 +1,7 @@
 using KidsPrograms.Application.DTOs.Shifts;
 using KidsPrograms.Application.Interfaces;
+using KidsPrograms.Core.Constants;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace KidsPrograms.Web.Controllers;
@@ -40,6 +42,7 @@ public class ShiftsController : ControllerBase
     }
 
     // POST api/shifts – създава нова смяна
+    [Authorize(Roles = Roles.Organizer)]
     [HttpPost]
     public async Task<ActionResult<ShiftDto>> Create(CreateShiftDto dto)
     {
@@ -54,6 +57,7 @@ public class ShiftsController : ControllerBase
     }
 
     // PUT api/shifts/5 – променя смяната с номер 5
+    [Authorize(Roles = Roles.Organizer)]
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(int id, UpdateShiftDto dto)
     {

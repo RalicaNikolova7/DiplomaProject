@@ -1,5 +1,7 @@
 using KidsPrograms.Application.DTOs.Programs;
 using KidsPrograms.Application.Interfaces;
+using KidsPrograms.Core.Constants;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace KidsPrograms.Web.Controllers;
@@ -39,6 +41,7 @@ public class ProgramsController : ControllerBase
     }
 
     // POST api/programs – създава нова програма
+    [Authorize(Roles = Roles.Organizer)]
     [HttpPost]
     public async Task<ActionResult<ProgramDto>> Create(CreateProgramDto dto)
     {
@@ -48,6 +51,7 @@ public class ProgramsController : ControllerBase
     }
 
     // PUT api/programs/5 – променя програмата с номер 5
+    [Authorize(Roles = Roles.Organizer)]
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(int id, UpdateProgramDto dto)
     {
@@ -62,6 +66,7 @@ public class ProgramsController : ControllerBase
     }
 
     // DELETE api/programs/5 – архивира програмата с номер 5
+    [Authorize(Roles = Roles.Organizer)]
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {

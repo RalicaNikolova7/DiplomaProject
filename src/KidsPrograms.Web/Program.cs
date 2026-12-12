@@ -75,6 +75,14 @@ using (var scope = app.Services.CreateScope())
         .GetRequiredService<RoleManager<IdentityRole<int>>>();
 
     await RoleSeeder.SeedRolesAsync(roleManager);
+
+    var userManager = scope.ServiceProvider
+        .GetRequiredService<UserManager<ApplicationUser>>();
+
+    await OrganizerSeeder.SeedOrganizerAsync(
+        userManager,
+        app.Configuration["Seed:OrganizerEmail"],
+        app.Configuration["Seed:OrganizerPassword"]);
 }
 
 if (!app.Environment.IsDevelopment())
