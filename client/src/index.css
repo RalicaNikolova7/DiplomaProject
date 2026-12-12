@@ -1,0 +1,59 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #1f2933;
+  background: #f4f7f6;
+}
+
+.header {
+  padding: 16px 24px;
+  color: white;
+  background: #1f6f5c;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.content {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  padding: 20px;
+  background: white;
+  border: 1px solid #d9e2df;
+  border-radius: 8px;
+}
+
+.card h3 {
+  margin: 8px 0;
+}
+
+.category {
+  font-size: 14px;
+  color: #1f6f5c;
+}
+
+.price {
+  margin-bottom: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.error {
+  color: #b42318;
+}
