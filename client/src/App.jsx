@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import AuthPage from './pages/AuthPage.jsx'
+import ChildrenPage from './pages/ChildrenPage.jsx'
 import NewProgramPage from './pages/NewProgramPage.jsx'
 import ProgramsPage from './pages/ProgramsPage.jsx'
 
@@ -8,6 +9,7 @@ function App() {
   const [page, setPage] = useState('programs')
 
   const isOrganizer = user?.roles.includes('Organizer')
+  const isParent = user?.roles.includes('Parent')
 
   // При отваряне на сайта пита сървъра кой е текущият потребител
   useEffect(() => {
@@ -53,6 +55,12 @@ function App() {
             </button>
           )}
 
+          {isParent && (
+            <button type="button" onClick={() => setPage('children')}>
+              Моите деца
+            </button>
+          )}
+
           {user ? (
             <>
               <span>
@@ -76,6 +84,7 @@ function App() {
         {page === 'new-program' && isOrganizer && (
           <NewProgramPage onCreated={() => setPage('programs')} />
         )}
+        {page === 'children' && isParent && <ChildrenPage />}
       </main>
     </>
   )
