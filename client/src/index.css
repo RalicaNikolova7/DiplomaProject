@@ -132,3 +132,25 @@ textarea {
 .link:hover {
   background: none;
 }
+
+select {
+  padding: 10px;
+  font: inherit;
+  border: 1px solid #7b8a86;
+  border-radius: 6px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.secondary {
+  color: #1f6f5c;
+  background: white;
+  border: 1px solid #1f6f5c;
+}
+
+.secondary:hover {
+  background: #e6f0ed;
+}

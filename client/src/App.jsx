@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import AuthPage from './pages/AuthPage.jsx'
 import ChildrenPage from './pages/ChildrenPage.jsx'
+import EnrollmentsPage from './pages/EnrollmentsPage.jsx'
 import NewProgramPage from './pages/NewProgramPage.jsx'
 import ProgramsPage from './pages/ProgramsPage.jsx'
 
@@ -61,6 +62,12 @@ function App() {
             </button>
           )}
 
+          {user && (
+            <button type="button" onClick={() => setPage('enrollments')}>
+              {isOrganizer ? 'Заявки' : 'Записване'}
+            </button>
+          )}
+
           {user ? (
             <>
               <span>
@@ -85,6 +92,9 @@ function App() {
           <NewProgramPage onCreated={() => setPage('programs')} />
         )}
         {page === 'children' && isParent && <ChildrenPage />}
+        {page === 'enrollments' && user && (
+          <EnrollmentsPage isOrganizer={isOrganizer} />
+        )}
       </main>
     </>
   )
