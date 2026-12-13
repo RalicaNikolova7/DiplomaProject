@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
 import AuthPage from './pages/AuthPage.jsx'
+import NewProgramPage from './pages/NewProgramPage.jsx'
 import ProgramsPage from './pages/ProgramsPage.jsx'
 
 function App() {
   const [user, setUser] = useState(null)
   const [page, setPage] = useState('programs')
+
+  const isOrganizer = user?.roles.includes('Organizer')
 
   // При отваряне на сайта пита сървъра кой е текущият потребител
   useEffect(() => {
@@ -44,6 +47,12 @@ function App() {
             Програми
           </button>
 
+          {isOrganizer && (
+            <button type="button" onClick={() => setPage('new-program')}>
+              Нова програма
+            </button>
+          )}
+
           {user ? (
             <>
               <span>
@@ -62,8 +71,11 @@ function App() {
       </header>
 
       <main className="content">
-        {page === 'programs' && <ProgramsPage />}
+        {page === 'programs' && <ProgramsPage isOrganizer={isOrganizer} />}
         {page === 'auth' && <AuthPage onLogin={handleLogin} />}
+        {page === 'new-program' && isOrganizer && (
+          <NewProgramPage onCreated={() => setPage('programs')} />
+        )}
       </main>
     </>
   )

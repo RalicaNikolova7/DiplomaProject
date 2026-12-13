@@ -107,7 +107,8 @@ label {
   gap: 6px;
 }
 
-input {
+input,
+textarea {
   padding: 10px;
   font: inherit;
   border: 1px solid #7b8a86;
