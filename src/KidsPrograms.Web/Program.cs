@@ -26,6 +26,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 // Нашите услуги
 builder.Services.AddScoped<IProgramService, ProgramService>();
 builder.Services.AddScoped<IShiftService, ShiftService>();
+builder.Services.AddScoped<IChildService, ChildService>();
 
 // ASP.NET Core Identity
 builder.Services
