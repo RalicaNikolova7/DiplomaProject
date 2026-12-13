@@ -27,6 +27,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddScoped<IProgramService, ProgramService>();
 builder.Services.AddScoped<IShiftService, ShiftService>();
 builder.Services.AddScoped<IChildService, ChildService>();
+builder.Services.AddScoped<IEnrollmentService, EnrollmentService>();
 
 // ASP.NET Core Identity
 builder.Services
